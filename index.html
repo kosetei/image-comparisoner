@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>画像比較アプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>画像比較ツール</h1>
+        
+        <div class="upload-section">
+            <div class="upload-box">
+                <label for="image1" class="upload-label">
+                    <span class="upload-text">画像1をアップロード</span>
+                    <input type="file" id="image1" accept="image/*">
+                </label>
+                <div id="filename1" class="filename"></div>
+            </div>
+            
+            <div class="upload-box">
+                <label for="image2" class="upload-label">
+                    <span class="upload-text">画像2をアップロード</span>
+                    <input type="file" id="image2" accept="image/*">
+                </label>
+                <div id="filename2" class="filename"></div>
+            </div>
+        </div>
+
+        <div id="viewer-container" class="viewer-container" style="display: none;">
+            <div class="comparison-viewer">
+                <div class="image-wrapper image-wrapper-1">
+                    <img id="displayImage1" alt="画像1">
+                </div>
+                <div class="image-wrapper image-wrapper-2">
+                    <img id="displayImage2" alt="画像2">
+                </div>
+                <div class="slider-handle" id="sliderHandle"></div>
+            </div>
+
+            <div class="slider-control">
+                <label for="compareSlider">比較スライダー</label>
+                <input type="range" id="compareSlider" min="0" max="100" value="50">
+                <span id="sliderValue">50%</span>
+            </div>
+
+            <div class="controls-section">
+                <div class="control-panel">
+                    <h3>画像1の調整</h3>
+                    
+                    <div class="control-group">
+                        <label>拡大率: <span id="scale1Value">100%</span></label>
+                        <input type="range" id="scale1" min="50" max="200" value="100" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>水平位置: <span id="posX1Value">0px</span></label>
+                        <input type="range" id="posX1" min="-500" max="500" value="0" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>垂直位置: <span id="posY1Value">0px</span></label>
+                        <input type="range" id="posY1" min="-500" max="500" value="0" step="1">
+                    </div>
+                    
+                    <button class="reset-btn" id="reset1">画像1をリセット</button>
+                </div>
+
+                <div class="control-panel">
+                    <h3>画像2の調整</h3>
+                    
+                    <div class="control-group">
+                        <label>拡大率: <span id="scale2Value">100%</span></label>
+                        <input type="range" id="scale2" min="50" max="200" value="100" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>水平位置: <span id="posX2Value">0px</span></label>
+                        <input type="range" id="posX2" min="-500" max="500" value="0" step="1">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>垂直位置: <span id="posY2Value">0px</span></label>
+                        <input type="range" id="posY2" min="-500" max="500" value="0" step="1">
+                    </div>
+                    
+                    <button class="reset-btn" id="reset2">画像2をリセット</button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="reset-all-btn" id="resetAll">すべてリセット</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
