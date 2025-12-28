@@ -237,5 +237,36 @@ resetAll.addEventListener('click', () => {
     updateImageTransforms();
 });
 
+// 微調整ボタンの機能
+function setupFineTuneButtons(slider, minusBtn, plusBtn, valueDisplay, unit) {
+    document.getElementById(minusBtn).addEventListener('click', () => {
+        const currentValue = parseInt(slider.value);
+        const minValue = parseInt(slider.min);
+        if (currentValue > minValue) {
+            slider.value = currentValue - 1;
+            valueDisplay.textContent = slider.value + unit;
+            slider.dispatchEvent(new Event('input'));
+        }
+    });
+    
+    document.getElementById(plusBtn).addEventListener('click', () => {
+        const currentValue = parseInt(slider.value);
+        const maxValue = parseInt(slider.max);
+        if (currentValue < maxValue) {
+            slider.value = currentValue + 1;
+            valueDisplay.textContent = slider.value + unit;
+            slider.dispatchEvent(new Event('input'));
+        }
+    });
+}
+
+// 各スライダーに微調整ボタンを設定
+setupFineTuneButtons(scale1, 'scale1Minus', 'scale1Plus', scale1Value, '%');
+setupFineTuneButtons(scale2, 'scale2Minus', 'scale2Plus', scale2Value, '%');
+setupFineTuneButtons(posX1, 'posX1Minus', 'posX1Plus', posX1Value, 'px');
+setupFineTuneButtons(posX2, 'posX2Minus', 'posX2Plus', posX2Value, 'px');
+setupFineTuneButtons(posY1, 'posY1Minus', 'posY1Plus', posY1Value, 'px');
+setupFineTuneButtons(posY2, 'posY2Minus', 'posY2Plus', posY2Value, 'px');
+
 // 初期化
 updateComparison();

@@ -119,38 +119,20 @@ input[type="file"] {
     position: absolute;
     top: 0;
     left: 50%;
-    width: 4px;
+    width: 1px;
     height: 100%;
-    background: white;
+    background: rgba(255, 255, 255, 0.3);
     cursor: ew-resize;
     z-index: 10;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
     transform: translateX(-50%);
 }
 
 .slider-handle::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 40px;
-    height: 40px;
-    background: white;
-    border-radius: 50%;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-    border: 3px solid #667eea;
+    display: none;
 }
 
 .slider-handle::after {
-    content: '⇄';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 20px;
-    color: #667eea;
-    font-weight: bold;
+    display: none;
 }
 
 /* スライダーコントロール */
@@ -218,6 +200,41 @@ input[type="file"] {
     font-weight: 600;
     min-width: 70px;
     text-align: right;
+}
+
+.slider-with-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.slider-with-buttons input[type="range"] {
+    flex: 1;
+}
+
+.fine-tune-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 2px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.fine-tune-btn:hover {
+    background: #667eea;
+    color: white;
+    transform: scale(1.05);
+}
+
+.fine-tune-btn:active {
+    transform: scale(0.95);
 }
 
 input[type="range"] {
